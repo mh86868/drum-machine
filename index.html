@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11130f">
+    <title>Pulse — Drum Machine</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="machine" aria-label="Pulse drum machine">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Pulse drum machine home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>PULSE<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="live-status"><span class="status-dot"></span> WEB AUDIO READY</span>
+          <span class="version">MACHINE&nbsp; 01</span>
+        </div>
+      </header>
+
+      <section class="intro">
+        <div class="eyebrow"><span>YOUR BEAT, YOUR RULES</span><span class="eyebrow-line"></span><span>VOL. 01</span></div>
+        <h1>Make some <span>noise.</span></h1>
+        <p>A little rhythm goes a long way. Tap in a pattern and let it run.</p>
+      </section>
+
+      <section class="studio-panel" aria-label="Drum machine controls">
+        <div class="panel-top">
+          <div class="pattern-area">
+            <span class="control-label">PATTERN</span>
+            <div class="pattern-tabs" role="group" aria-label="Select pattern">
+              <button class="pattern-tab is-selected" data-pattern="0" aria-pressed="true">01</button>
+              <button class="pattern-tab" data-pattern="1" aria-pressed="false">02</button>
+              <button class="pattern-tab" data-pattern="2" aria-pressed="false">03</button>
+              <button class="pattern-tab" data-pattern="3" aria-pressed="false">04</button>
+            </div>
+          </div>
+          <div class="transport">
+            <button class="play-button" id="play-button" aria-label="Play">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.3a1 1 0 0 1 0 1.7l-9.1 5.3c-.7.4-1.6-.1-1.6-.9V5.8Z"/></svg>
+              <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
+              <span id="transport-label">PLAY</span>
+            </button>
+            <button class="icon-button" id="clear-button" aria-label="Clear pattern" title="Clear pattern">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+            </button>
+            <button class="icon-button" id="random-button" aria-label="Randomize pattern" title="Randomize pattern">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M4 4l5 5m3 3 9 9"/></svg>
+            </button>
+          </div>
+          <div class="tempo-control">
+            <label class="control-label" for="tempo-range">TEMPO</label>
+            <div class="tempo-readout"><span id="tempo-value">120</span><span class="bpm">BPM</span></div>
+            <input id="tempo-range" type="range" min="60" max="180" value="120" aria-label="Tempo in beats per minute">
+          </div>
+        </div>
+
+        <div class="sequencer-wrap">
+          <div class="step-numbers" aria-hidden="true">
+            <span class="step-spacer"></span>
+            <div class="step-number-grid" id="step-numbers"></div>
+            <span class="step-spacer"></span>
+          </div>
+          <div class="sequencer" id="sequencer" aria-label="16-step drum sequencer"></div>
+        </div>
+
+        <div class="panel-bottom">
+          <div class="legend"><span class="legend-dot"></span> ON <span class="legend-dot legend-off"></span> OFF <span class="legend-playhead"></span> PLAYHEAD</div>
+          <label class="master-volume" for="volume-range">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></svg>
+            <span class="control-label">LEVEL</span>
+            <input id="volume-range" type="range" min="0" max="100" value="72" aria-label="Master volume">
+          </label>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>MADE FOR THE MOMENT BETWEEN THE BEATS.</span>
+        <span><kbd>SPACE</kbd> PLAY / STOP <span class="footer-divider">·</span> CLICK A STEP TO TOGGLE</span>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
